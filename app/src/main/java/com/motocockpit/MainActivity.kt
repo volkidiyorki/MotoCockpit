@@ -482,30 +482,30 @@ private fun MapPanel(location: Location?) {
         modifier = Modifier.fillMaxSize()
     )
 
-    DisposableEffect(mapView) {
+   DisposableEffect(mapView) {
 
-        mapView.onStart()
-        mapView.onResume()
+    mapView.onStart()
+    mapView.onResume()
 
-        mapView.getMapAsync { map ->
+    mapView.getMapAsync { map ->
 
-            mapLibreMap = map
+        mapLibreMap = map
 
-            map.setStyle(
-                Style.Builder().fromUri(MAP_STYLE)
-            ) {
+        map.setStyle(
+            Style.Builder().fromUri(MAP_STYLE)
+        ) {
 
-                map.uiSettings.isCompassEnabled = true
-                map.uiSettings.isZoomControlsEnabled = false
+            map.uiSettings.isCompassEnabled = true
 
-                map.cameraPosition = CameraPosition.Builder()
-                    .target(
-                        LatLng(39.0, 35.0)
-                    )
-                    .zoom(5.0)
-                    .build()
-            }
+            map.cameraPosition = CameraPosition.Builder()
+                .target(
+                    LatLng(39.0, 35.0)
+                )
+                .zoom(5.0)
+                .build()
         }
+    }
+}
 
         onDispose {
             mapView.onPause()
