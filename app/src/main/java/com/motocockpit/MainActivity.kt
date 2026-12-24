@@ -482,7 +482,7 @@ private fun MapPanel(location: Location?) {
         modifier = Modifier.fillMaxSize()
     )
 
-   DisposableEffect(mapView) {
+DisposableEffect(mapView) {
 
     mapView.onStart()
     mapView.onResume()
@@ -504,6 +504,12 @@ private fun MapPanel(location: Location?) {
                 .zoom(5.0)
                 .build()
         }
+    }
+
+    onDispose {
+        mapView.onPause()
+        mapView.onStop()
+        mapView.onDestroy()
     }
 }
 
