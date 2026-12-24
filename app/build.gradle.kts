@@ -1,5 +1,4 @@
 
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -14,8 +13,8 @@ android {
         applicationId = "com.motocockpit"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
     }
 
     compileOptions {
@@ -40,5 +39,10 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.core:core-ktx:1.15.0")
+
+    // MapLibre harita motoru
+    implementation("org.maplibre.gl:android-sdk:13.8.1")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
