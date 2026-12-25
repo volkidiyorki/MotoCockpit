@@ -467,20 +467,20 @@ private fun MapPanel(location: Location?) {
 
     val context = LocalContext.current
 
-    var mapLibreMap by remember {
-        mutableStateOf<MapLibreMap?>(null)
-    }
+var mapLibreMap by remember {
+    mutableStateOf<MapLibreMap?>(null)
+}
 
-    val mapView = remember {
-        MapView(context).apply {
-            onCreate(Bundle())
-        }
+val mapView = remember {
+    MapView(context).apply {
+        onCreate(Bundle())
     }
+}
 
-    AndroidView(
-        factory = { mapView },
-        modifier = Modifier.fillMaxSize()
-    )
+AndroidView(
+    factory = { mapView },
+    modifier = Modifier.fillMaxSize()
+)
 
 DisposableEffect(mapView) {
 
@@ -498,9 +498,7 @@ DisposableEffect(mapView) {
             map.uiSettings.isCompassEnabled = true
 
             map.cameraPosition = CameraPosition.Builder()
-                .target(
-                    LatLng(39.0, 35.0)
-                )
+                .target(LatLng(39.0, 35.0))
                 .zoom(5.0)
                 .build()
         }
@@ -512,14 +510,6 @@ DisposableEffect(mapView) {
         mapView.onDestroy()
     }
 }
-
-        onDispose {
-            mapView.onPause()
-            mapView.onStop()
-            mapView.onDestroy()
-        }
-    }
-
     LaunchedEffect(location?.latitude, location?.longitude) {
 
         if (location != null) {
